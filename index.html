@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7efe2" />
+    <meta
+      name="description"
+      content="Un pequeño formulario romántico para Carolina."
+    />
+    <title>Una decisión importante para Carolina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar" aria-label="Cabecera">
+        <p class="topbar__mark">C + L</p>
+        <p class="topbar__date">Una consulta de máxima importancia</p>
+      </header>
+
+      <main class="form-card" id="form-card">
+        <div class="corner-stamp" aria-hidden="true">♥</div>
+
+        <section class="screen screen--active" data-screen="intro" aria-labelledby="intro-title">
+          <p class="eyebrow">Para la señorita Carolina</p>
+          <div class="title-rule" aria-hidden="true"><span>✦</span></div>
+          <h1 id="intro-title">¿Qué quieres hacer después del segundo exámen?</h1>
+          <p class="intro-copy">
+            Se ruega responder con el corazón, el estómago y un poquito de espíritu aventurero.
+          </p>
+          <button class="primary-button" id="start-button" type="button">
+            Empezar <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <section class="screen" data-screen="food" aria-labelledby="food-title" hidden>
+          <div class="progress-label">Pregunta 1 de 2</div>
+          <p class="eyebrow">Decisión gastronómica</p>
+          <h2 id="food-title">¿Dónde comemos?</h2>
+          <p class="question-note">Solo existe una respuesta sensata. Las demás tienen miedo.</p>
+          <div class="food-stage" id="food-stage" aria-label="Opciones de restaurante">
+            <button class="food-option food-option--sushi" type="button" data-correct="true">Sushi</button>
+            <button class="food-option runaway" type="button" data-correct="false">Indio</button>
+            <button class="food-option runaway" type="button" data-correct="false">Tapas</button>
+            <button class="food-option runaway" type="button" data-correct="false">Mexicano</button>
+          </div>
+          <p class="stage-hint" id="stage-hint" aria-live="polite">El sushi te está esperando con dignidad.</p>
+        </section>
+
+        <section class="screen" data-screen="afternoon" aria-labelledby="afternoon-title" hidden>
+          <div class="progress-label">Pregunta 2 de 2</div>
+          <p class="eyebrow">Plan de tarde</p>
+          <h2 id="afternoon-title">¿Y después?</h2>
+          <p class="question-note">La comisión de planificación ha seleccionado una única actividad.</p>
+
+          <article class="activity-card">
+            <div class="activity-card__icon" aria-hidden="true">☼</div>
+            <div>
+              <p class="activity-card__label">Nuestra actividad</p>
+              <h3>Somos naturaleza</h3>
+              <p>Una tarde para descubrir, mirar y estar juntos. Carolina, te toca sacar las entradas ♥</p>
+              <a
+                class="activity-link"
+                href="https://caixaforum.org/es/madrid/p/somos-naturaleza-madrid"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Sacar las entradas <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+          <button class="primary-button" id="tickets-button" type="button">
+            Plan confirmado <span aria-hidden="true">♥</span>
+          </button>
+        </section>
+
+        <section class="screen screen--finish" data-screen="finish" aria-labelledby="finish-title" hidden>
+          <div class="finish-heart" aria-hidden="true">♥</div>
+          <p class="eyebrow">Resolución oficial</p>
+          <h2 id="finish-title">Tenemos un plan, Carolina.</h2>
+          <p class="finish-copy">Sushi, naturaleza y tú. No se me ocurre una combinación mejor.</p>
+          <p class="signature">Con amor y hambre,<br /><strong>Lobo</strong></p>
+          <button class="text-button" id="restart-button" type="button">Volver a leer la invitación</button>
+        </section>
+      </main>
+
+      <footer class="footer">Hecho por Lobo <span aria-label="lobo">🐺</span></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
