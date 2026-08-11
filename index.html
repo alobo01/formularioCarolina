@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#f7efe2" />
     <meta
       name="description"
-      content="Un pequeño formulario romántico para Carolina."
+      content="Validación Oficial del Expediente para Carolina Lebrero."
     />
-    <title>Una decisión importante para Carolina</title>
+    <title>Operación Rendimientos Ocultos - Sistema de Validación</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -20,25 +20,40 @@
   <body>
     <div class="page-shell">
       <header class="topbar" aria-label="Cabecera">
-        <p class="topbar__mark">C + L</p>
-        <p class="topbar__date">Una consulta de máxima importancia</p>
+        <div class="topbar__brand">
+          <p class="topbar__mark">C + L</p>
+          <span class="topbar__badge">Expediente 13/08/2026</span>
+        </div>
+        <nav class="nav-tabs" aria-label="Navegación del reto">
+          <button class="nav-tab nav-tab--active" data-nav="intro">Invitación</button>
+          <button class="nav-tab" data-nav="balance">Sobre 1</button>
+          <button class="nav-tab" data-nav="crucigrama">Sobre 2</button>
+          <button class="nav-tab" data-nav="fotos">Sobre 3</button>
+        </nav>
       </header>
 
       <main class="form-card" id="form-card">
         <div class="corner-stamp" aria-hidden="true">♥</div>
 
+        <!-- 0. INTRO SCREEN -->
         <section class="screen screen--active" data-screen="intro" aria-labelledby="intro-title">
           <p class="eyebrow">Para la señorita Carolina</p>
           <div class="title-rule" aria-hidden="true"><span>✦</span></div>
-          <h1 id="intro-title">¿Qué quieres hacer después del segundo exámen?</h1>
+          <h1 id="intro-title">¿Qué quieres hacer después del segundo examen?</h1>
           <p class="intro-copy">
             Se ruega responder con el corazón, el estómago y un poquito de espíritu aventurero.
           </p>
-          <button class="primary-button" id="start-button" type="button">
-            Empezar <span aria-hidden="true">→</span>
-          </button>
+          <div class="btn-group">
+            <button class="primary-button" id="start-button" type="button">
+              Empezar invitación <span aria-hidden="true">→</span>
+            </button>
+            <button class="secondary-button" type="button" onclick="navigateTo('balance')">
+              Validar Expediente RENFE <span aria-hidden="true">📋</span>
+            </button>
+          </div>
         </section>
 
+        <!-- 0.1 FOOD SCREEN -->
         <section class="screen" data-screen="food" aria-labelledby="food-title" hidden>
           <div class="progress-label">Pregunta 1 de 2</div>
           <p class="eyebrow">Decisión gastronómica</p>
@@ -53,6 +68,7 @@
           <p class="stage-hint" id="stage-hint" aria-live="polite">El sushi te está esperando con dignidad.</p>
         </section>
 
+        <!-- 0.2 AFTERNOON SCREEN -->
         <section class="screen" data-screen="afternoon" aria-labelledby="afternoon-title" hidden>
           <div class="progress-label">Pregunta 2 de 2</div>
           <p class="eyebrow">Plan de tarde</p>
@@ -80,17 +96,229 @@
           </button>
         </section>
 
+        <!-- 0.3 FINISH SCREEN -->
         <section class="screen screen--finish" data-screen="finish" aria-labelledby="finish-title" hidden>
           <div class="finish-heart" aria-hidden="true">♥</div>
           <p class="eyebrow">Resolución oficial</p>
           <h2 id="finish-title">Tenemos un plan, Carolina.</h2>
           <p class="finish-copy">Sushi, naturaleza y tú. No se me ocurre una combinación mejor.</p>
           <p class="signature">Con amor y hambre,<br /><strong>Lobo</strong></p>
-          <button class="text-button" id="restart-button" type="button">Volver a leer la invitación</button>
+          <div class="btn-group">
+            <button class="text-button" id="restart-button" type="button">Volver a leer la invitación</button>
+            <button class="primary-button" type="button" onclick="navigateTo('balance')">Validar Expediente RENFE →</button>
+          </div>
+        </section>
+
+        <!-- 1. BALANCE VALIDATION (SOBRE Nº 1) -->
+        <section class="screen screen--document" data-screen="balance" aria-labelledby="balance-title" hidden>
+          <div class="inst-header">
+            <div class="inst-logos">
+              <img src="assets/logo_hacienda_clean.png" alt="Ministerio de Hacienda" class="inst-logo inst-logo--hacienda" />
+              <img src="assets/logo_aeat_clean.png" alt="AEAT" class="inst-logo" />
+              <img src="assets/renfe_logo_wordmark.png" alt="RENFE" class="inst-logo inst-logo--renfe" />
+            </div>
+            <div class="inst-meta">
+              <span class="inst-tag">EXPEDIENTE 13/08/2026</span>
+              <span class="inst-tag">SOBRE Nº 1</span>
+              <span class="inst-target">INSPECTORA EN JEFE: Carolina Lebrero</span>
+            </div>
+          </div>
+
+          <p class="eyebrow">Prueba 1 de 3</p>
+          <h2 id="balance-title">Sobre número 1</h2>
+          <p class="intro-copy">
+            Audita el estado patrimonial del <strong>Sobre número 1</strong> e introduce el <strong>Resultado de regularización (R)</strong> obtenido.
+          </p>
+
+          <div class="official-balance-card">
+            <div class="card-stamp">INTERVENIDO</div>
+            <div class="card-header">
+              <span class="doc-ref">DOC. 02/BALANCE · REF. AEAT-2026</span>
+              <h3>Balance Provisional de Regularización</h3>
+              <p>Entidad auditada: <strong>RENFE Operadora</strong></p>
+            </div>
+
+            <div class="damaged-microfilm-zone">
+              <span class="microfilm-label">NOTAS DE LA INSPECCIÓN · REGISTROS DILIGENCIADOS DE AUDITORÍA</span>
+              <div class="audit-notes-text">
+                <p>• <strong>Nota A-01:</strong> <em>"La suma conjunta entre la partida de compensaciones no abonadas y los ingresos transitorios asciende a un total auditado de <strong>14 €</strong> (en miles)."</em></p>
+                <p>• <strong>Nota A-02:</strong> <em>"La diferencia neta comprobada entre los ingresos transitorios y las compensaciones no abonadas genera un desfase de auditoría de <strong>2 €</strong> (en miles)."</em></p>
+              </div>
+            </div>
+
+            <div class="balance-table-wrapper">
+              <table class="balance-table">
+                <thead>
+                  <tr>
+                    <th colspan="2">ACTIVO AUDITADO</th>
+                    <th colspan="2">PATRIMONIO NETO Y PASIVO</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Tesorería operativa</td>
+                    <td class="num">9 €</td>
+                    <td>Fondos propios operativos</td>
+                    <td class="num">12 €</td>
+                  </tr>
+                  <tr>
+                    <td>Derechos de cobro con pasajeros</td>
+                    <td class="num">6 €</td>
+                    <td>Acreedores por servicio ferroviario</td>
+                    <td class="num">9 €</td>
+                  </tr>
+                  <tr>
+                    <td>Material rodante y activos técnicos</td>
+                    <td class="num">13 €</td>
+                    <td>Ingresos transitorios no conciliados</td>
+                    <td class="num font-bold color-berry"><span class="blank-slot">___________</span></td>
+                  </tr>
+                  <tr>
+                    <td>Compensaciones pendientes no abonadas</td>
+                    <td class="num font-bold color-berry"><span class="blank-slot">___________</span></td>
+                    <td>Resultado de regularización (R)</td>
+                    <td class="num font-bold color-berry"><span class="blank-slot">___________</span></td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <th>TOTAL ACTIVO AUDITABLE</th>
+                    <th class="num"><span class="blank-slot">___________</span></th>
+                    <th>TOTAL PN + PASIVO AUDITABLE</th>
+                    <th class="num"><span class="blank-slot">___________</span></th>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <form class="challenge-form" id="balance-form" onsubmit="return false;">
+            <label for="balance-input" class="form-label">
+              Resultado de regularización (R):
+            </label>
+            <div class="form-input-row">
+              <input
+                type="text"
+                id="balance-input"
+                class="challenge-input"
+                placeholder="Ej. 14"
+                autocomplete="off"
+              />
+              <button type="submit" class="primary-button" id="balance-submit-btn">
+                Validar <span aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <div id="balance-feedback" class="feedback-area" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <!-- 2. CRUCIGRAMA VALIDATION (SOBRE Nº 2) -->
+        <section class="screen screen--document" data-screen="crucigrama" aria-labelledby="crucigrama-title" hidden>
+          <div class="inst-header">
+            <div class="inst-logos">
+              <img src="assets/logo_hacienda_clean.png" alt="Ministerio de Hacienda" class="inst-logo inst-logo--hacienda" />
+              <img src="assets/logo_aeat_clean.png" alt="AEAT" class="inst-logo" />
+              <img src="assets/renfe_logo_wordmark.png" alt="RENFE" class="inst-logo inst-logo--renfe" />
+            </div>
+            <div class="inst-meta">
+              <span class="inst-tag">EXPEDIENTE 13/08/2026</span>
+              <span class="inst-tag">SOBRE Nº 2</span>
+              <span class="inst-target">INSPECTORA EN JEFE: Carolina Lebrero</span>
+            </div>
+          </div>
+
+          <p class="eyebrow">Prueba 2 de 3</p>
+          <h2 id="crucigrama-title">Sobre número 2</h2>
+          <p class="intro-copy">
+            Introduce la <strong>palabra clave destacada</strong> obtenida al resolver el reto contenido en el <strong>Sobre número 2</strong>.
+          </p>
+
+          <form class="challenge-form" id="crucigrama-form" onsubmit="return false;">
+            <label for="crucigrama-input" class="form-label">
+              Palabra clave obtenida:
+            </label>
+            <div class="form-input-row">
+              <input
+                type="text"
+                id="crucigrama-input"
+                class="challenge-input"
+                placeholder="Ej. DECLARACION"
+                autocomplete="off"
+              />
+              <button type="submit" class="primary-button" id="crucigrama-submit-btn">
+                Validar <span aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <div id="crucigrama-feedback" class="feedback-area" aria-live="polite"></div>
+          </form>
+        </section>
+
+        <!-- 3. FOTOS / IMÁGENES VALIDATION (SOBRE Nº 3) -->
+        <section class="screen screen--document" data-screen="fotos" aria-labelledby="fotos-title" hidden>
+          <div class="inst-header">
+            <div class="inst-logos">
+              <img src="assets/logo_hacienda_clean.png" alt="Ministerio de Hacienda" class="inst-logo inst-logo--hacienda" />
+              <img src="assets/logo_aeat_clean.png" alt="AEAT" class="inst-logo" />
+              <img src="assets/renfe_logo_wordmark.png" alt="RENFE" class="inst-logo inst-logo--renfe" />
+            </div>
+            <div class="inst-meta">
+              <span class="inst-tag">EXPEDIENTE 13/08/2026</span>
+              <span class="inst-tag">SOBRE Nº 3</span>
+              <span class="inst-target">INSPECTORA EN JEFE: Carolina Lebrero</span>
+            </div>
+          </div>
+
+          <p class="eyebrow">Prueba 3 de 3</p>
+          <h2 id="fotos-title">Sobre número 3</h2>
+          <p class="intro-copy">
+            Introduce la <strong>clave de localización final (6 letras)</strong> resultante del reto contenido en el <strong>Sobre número 3</strong>.
+          </p>
+
+          <form class="challenge-form" id="fotos-form" onsubmit="return false;">
+            <label for="fotos-input" class="form-label">
+              Localización o destino final:
+            </label>
+            <div class="form-input-row">
+              <input
+                type="text"
+                id="fotos-input"
+                class="challenge-input"
+                placeholder="Ej. LA MONCLOA"
+                autocomplete="off"
+              />
+              <button type="submit" class="primary-button" id="fotos-submit-btn">
+                Validar <span aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <div id="fotos-feedback" class="feedback-area" aria-live="polite"></div>
+          </form>
+
+          <!-- RESOLUTION MODAL / SECTION (revealed on success) -->
+          <div id="final-resolution-box" class="final-resolution-box" hidden>
+            <div class="medal-wrapper">
+              <img src="assets/medalla_inspectora.jpg" alt="Medalla a Inspectora Distinguida" class="medal-image" />
+            </div>
+            <h3 class="resolution-title">¡Expediente 08/2026 Resuelto!</h3>
+            <p class="resolution-text">
+              Se otorga formalmente a <strong>Carolina Lebrero</strong> la <strong>Medalla a Inspectora Distinguida</strong> por su brillante labor en la investigación.
+            </p>
+            <p class="resolution-subtext">
+              RENFE deberá pagar mediante una cena para el instructor y la inspectora una compensación para los daños morales causados a todas las víctimas como Carolina.
+            </p>
+            <p class="resolution-congrats">
+              ¡Felices 25 años! Estamos muy orgullosos de todo el esfuerzo que has hecho durante la investigación y la oposición.
+            </p>
+            <div class="resolution-signature">
+              <p>Dado en San Fernando, a 13 de agosto de 2026.</p>
+              <p>Firmado: <strong>Antonio Lobo Santos 🐺</strong></p>
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer class="footer">Hecho por Lobo <span aria-label="lobo">🐺</span></footer>
+      <footer class="footer">
+        Hecho por Lobo <span aria-label="lobo">🐺</span> · Documento Lúdico Privado
+      </footer>
     </div>
     <script src="script.js"></script>
   </body>
